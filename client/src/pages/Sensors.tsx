@@ -18,7 +18,9 @@ import { MOCK_SENSORS, SensorData } from "@/lib/mockData";
 import { Plus, Wifi, WifiOff, Trash2, Edit2, Cpu } from "lucide-react";
 
 export default function Sensors() {
-  const [sensors, setSensors] = useState<SensorData[]>(MOCK_SENSORS);
+  const [sensors, setSensors] = useState<SensorData[]>(() => 
+    MOCK_SENSORS.map(s => ({ ...s, status: "offline" }))
+  );
   const [newSensorOpen, setNewSensorOpen] = useState(false);
 
   const handleDelete = (id: string) => {

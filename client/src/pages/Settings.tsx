@@ -8,9 +8,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Save } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useTheme } from "next-themes";
 
 export default function Settings() {
   const { toast } = useToast();
+  const { theme, setTheme } = useTheme();
 
   const handleSave = () => {
     toast({
@@ -66,7 +68,10 @@ export default function Settings() {
                      <Label>Dark Mode Dashboard</Label>
                      <p className="text-xs text-muted-foreground">Enable high contrast dark theme</p>
                   </div>
-                  <Switch />
+                  <Switch 
+                    checked={theme === "dark"} 
+                    onCheckedChange={(c) => setTheme(c ? "dark" : "light")}
+                  />
                </div>
                
                <Button onClick={handleSave}><Save className="mr-2 w-4 h-4" /> Save Changes</Button>
