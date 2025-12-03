@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MOCK_SENSORS, MOCK_HISTORY } from "@/lib/mockData";
+import { Switch } from "@/components/ui/switch";
 import { 
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area
 } from "recharts";
@@ -11,21 +12,30 @@ import { cn } from "@/lib/utils";
 export default function Dashboard() {
   // Simulation state
   const [readings, setReadings] = useState(MOCK_SENSORS[0].readings);
-  const [selectedSensor, setSelectedSensor] = useState(MOCK_SENSORS[0].id);
+  const [sensorStatus, setSensorStatus] = useState({
+    temperature: true,
+    humidity: true,
+    soilMoisture: true,
+    ndvi: true
+  });
 
   // Simulate real-time updates
   useEffect(() => {
     const interval = setInterval(() => {
       setReadings(prev => ({
-        temperature: prev.temperature + (Math.random() - 0.5),
-        humidity: Math.max(0, Math.min(100, prev.humidity + (Math.random() - 0.5) * 2)),
-        soilMoisture: Math.max(0, Math.min(100, prev.soilMoisture + (Math.random() - 0.5) * 2)),
+        temperature: sensorStatus.temperature ? prev.temperature + (Math.random() - 0.5) : prev.temperature,
+        humidity: sensorStatus.humidity ? Math.max(0, Math.min(100, prev.humidity + (Math.random() - 0.5) * 2)) : prev.humidity,
+        soilMoisture: sensorStatus.soilMoisture ? Math.max(0, Math.min(100, prev.soilMoisture + (Math.random() - 0.5) * 2)) : prev.soilMoisture,
         lightIntensity: Math.max(0, prev.lightIntensity + (Math.random() - 0.5) * 10),
-        ndvi: Math.max(0, Math.min(1, prev.ndvi + (Math.random() - 0.5) * 0.01)),
+        ndvi: sensorStatus.ndvi ? Math.max(0, Math.min(1, prev.ndvi + (Math.random() - 0.5) * 0.01)) : prev.ndvi,
       }));
     }, 2000);
     return () => clearInterval(interval);
-  }, []);
+  }, [sensorStatus]);
+
+  const toggleSensor = (key: keyof typeof sensorStatus) => {
+    setSensorStatus(prev => ({ ...prev, [key]: !prev[key] }));
+  };
 
   return (
     <Layout>
@@ -47,31 +57,39 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         <StatCard 
           title="Temperature" 
-          value={`${readings.temperature.toFixed(1)}°C`} 
+          value={sensorStatus.temperature ? `${readings.temperature.toFixed(1)}°C` : "OFFLINE"} 
           icon={Thermometer}
           color="text-red-500"
           subtext="Optimal range: 20-30°C"
+          isActive={sensorStatus.temperature}
+          onToggle={() => toggleSensor('temperature')}
         />
         <StatCard 
           title="Humidity" 
-          value={`${readings.humidity.toFixed(1)}%`} 
+          value={sensorStatus.humidity ? `${readings.humidity.toFixed(1)}%` : "OFFLINE"} 
           icon={Droplets}
           color="text-blue-500"
           subtext="Optimal range: 50-70%"
+          isActive={sensorStatus.humidity}
+          onToggle={() => toggleSensor('humidity')}
         />
         <StatCard 
           title="Soil Moisture" 
-          value={`${readings.soilMoisture.toFixed(1)}%`} 
+          value={sensorStatus.soilMoisture ? `${readings.soilMoisture.toFixed(1)}%` : "OFFLINE"} 
           icon={Sprout}
           color="text-amber-700"
           subtext="Irrigation needed < 30%"
+          isActive={sensorStatus.soilMoisture}
+          onToggle={() => toggleSensor('soilMoisture')}
         />
         <StatCard 
           title="NDVI Health" 
-          value={readings.ndvi.toFixed(2)} 
+          value={sensorStatus.ndvi ? readings.ndvi.toFixed(2) : "OFFLINE"} 
           icon={Activity}
           color="text-green-600"
           subtext="Healthy range: > 0.6"
+          isActive={sensorStatus.ndvi}
+          onToggle={() => toggleSensor('ndvi')}
         />
       </div>
 
@@ -197,13 +215,16 @@ export default function Dashboard() {
   );
 }
 
-function StatCard({ title, value, icon: Icon, color, subtext }: any) {
+function StatCard({ title, value, icon: Icon, color, subtext, isActive, onToggle }: any) {
   return (
-    <Card>
+    <Card className={cn("transition-opacity duration-300", !isActive && "opacity-70")}>
       <CardContent className="p-6">
         <div className="flex items-center justify-between mb-4">
-          <span className="text-sm font-medium text-muted-foreground">{title}</span>
-          <Icon className={cn("w-5 h-5", color)} />
+          <div className="flex items-center gap-2">
+            <Icon className={cn("w-5 h-5", isActive ? color : "text-muted-foreground")} />
+            <span className="text-sm font-medium text-muted-foreground">{title}</span>
+          </div>
+          <Switch checked={isActive} onCheckedChange={onToggle} />
         </div>
         <div className="text-3xl font-bold mb-1">{value}</div>
         <p className="text-xs text-muted-foreground">{subtext}</p>
