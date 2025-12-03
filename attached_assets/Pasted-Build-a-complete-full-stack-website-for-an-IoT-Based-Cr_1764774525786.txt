@@ -1,0 +1,196 @@
+Build a complete full-stack website for an IoT-Based Crop Health Monitoring System using Multisensor Data.
+The website must NOT use role-based access. Only a single user type exists (optional simple login).
+Include all the features listed below. Use MERN stack (MongoDB, Express.js, React, Node.js).
+
+✅ 📌 WEBSITE REQUIREMENTS (Frontend + Backend)
+1. Landing Page
+
+Clean UI with system overview
+
+Key benefits
+
+Features summary
+
+System architecture diagram
+
+Button to open dashboard
+
+2. Real-Time Monitoring Dashboard
+
+Include:
+
+Temperature
+
+Humidity
+
+Soil Moisture
+
+Light intensity
+
+NDVI values
+
+Optional: live camera feed or periodic images
+
+Color-coded health status
+
+Real-time charts & graphs (line, bar, history)
+
+Auto-refresh data from backend API
+
+3. NDVI & Image Processing Page
+
+Functions:
+
+Upload crop/leaf images
+
+Convert images to NDVI format
+
+Highlight stressed crop areas
+
+Show "Healthy / Stressed" status
+
+Download processed image
+
+Save NDVI analysis data in database
+
+4. Alerts & Notifications Page
+
+Display real-time crop alerts
+
+Alerts for moisture low, high temperature, low NDVI, etc.
+
+Alert history with timestamps
+
+Add threshold configuration sliders
+
+Option for SMS/Email/WhatsApp alerts
+
+(No role-based access. Any user can edit thresholds.)
+
+5. Sensor Management Page
+
+Add ESP32 sensor node
+
+Delete a device
+
+Edit sensor details
+
+Show online/offline status
+
+Show last communication time
+
+6. Historical Data & Logs Page
+
+Show full database logs of all sensors
+
+Search by date/sensor
+
+Graphs for weekly/monthly trends
+
+Export CSV
+
+7. Reports & Analytics Page
+
+Auto-generate weekly and monthly health reports
+
+Include sensor data + NDVI trends
+
+Show "Crop Health Score"
+
+Download PDF and Excel
+
+8. Settings Page
+
+Threshold limit settings
+
+Dashboard theme switch (light/dark mode)
+
+Select crop type
+
+Notification settings
+
+Save all settings in database
+
+9. Documentation Page
+
+Include:
+
+Problem description
+
+Objectives
+
+Proposed solution
+
+Technology stack
+
+System workflow diagram
+
+GitHub link
+
+Download PDF/PPT
+
+🎨 Frontend Requirements
+
+React + Vite or CRA
+
+Modern UI (TailwindCSS preferred)
+
+Fully responsive
+
+Use charts: Chart.js or Recharts
+
+Animated dashboard tiles
+
+Smooth routing with React Router DOM
+
+🖥 Backend Requirements
+
+Node.js + Express.js
+
+MongoDB + Mongoose
+
+Endpoints for:
+
+/api/sensors
+
+/api/data
+
+/api/alerts
+
+/api/reports
+
+/api/ndvi (image analysis)
+
+/api/settings
+
+NDVI processing using Python or JS library
+
+Real-time updates with Socket.IO
+
+Optional simple login (single type user)
+
+🛰 IoT Device Integration
+
+ESP32 sends sensor values via REST or MQTT to backend
+
+Backend stores them in MongoDB
+
+Dashboard reads values in real-time
+
+🚀 Additional Requirements
+
+Professional UI/UX
+
+Clean folder structure
+
+Comments in code
+
+API documentation
+
+Fully functional MERN app
+
+🟩 Final Instruction
+
+Generate the complete website (frontend + backend) with all the above features.
+Make pages, components, backend routes, database models, and API logic.
+Do not use role-based access. Treat all users as same-level users.
